@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlotPulse - Admin Dashboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="admin-body">
+    
+    <nav class="navbar solid admin-nav">
+        <div class="nav-container">
+            <a href="/" class="brand-logo">
+                <img src="{{ url_for('static', filename='img/PlotPulse LoGo.png') }}" alt="PlotPulse Logo" class="brand-logo-img">
+                <span class="admin-badge">Admin</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">View Live Site</a></li>
+                <li><a href="/logout" class="nav-btn">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="admin-container">
+        <div class="admin-header">
+            <h2>Plot Management</h2>
+            <p>Update sizes, statuses, and pricing dynamically.</p>
+        </div>
+
+        <div class="add-plot-section card">
+            <h3>Add New Plot</h3>
+            <form id="add-plot-form" class="add-plot-form">
+                <div class="input-row">
+                    <input type="text" id="new-plot-number" placeholder="Plot No. (e.g., E1)" required>
+                    <input type="text" id="new-plot-size" placeholder="Size (e.g., 1500 sq ft)" required>
+                    <input type="text" id="new-plot-price" placeholder="Price (e.g., $65,000)" required>
+                    <select id="new-plot-status">
+                        <option value="Available">Available</option>
+                        <option value="Reserved">Reserved</option>
+                        <option value="Sold">Sold</option>
+                        <option value="Not for Sale">Not for Sale</option>
+                    </select>
+                    <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.9rem;">
+                        <input type="checkbox" id="new-plot-hide" style="min-width:auto; flex:none;"> Hide Details
+                    </label>
+                    <button type="submit" class="btn btn-primary">Add Plot</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="table-responsive">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Plot No.</th>
+                        <th>Size</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Hide Config</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-table-body">
+                    <!-- Rows populated by JS -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- JS script -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

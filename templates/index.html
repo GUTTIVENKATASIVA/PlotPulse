@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlotPulse - Premium Plot Management</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="brand-logo">
+                <img src="{{ url_for('static', filename='img/PlotPulse LoGo.png') }}" alt="PlotPulse Logo" class="brand-logo-img">
+            </a>
+            <ul class="nav-links">
+                <li><a href="/" class="active">Discover</a></li>
+                <li><a href="/login" class="nav-btn">Admin Access</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Find Your Perfect Foundation</h1>
+            <p>Explore premium residential plots in real-time. Where luxury meets location.</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        
+        <!-- Legend -->
+        <div class="legend-container">
+            <div class="legend-item"><span class="legend-dot available"></span> Available</div>
+            <div class="legend-item"><span class="legend-dot reserved"></span> Reserved</div>
+            <div class="legend-item"><span class="legend-dot sold"></span> Sold</div>
+            <div class="legend-item"><span class="legend-dot not-for-sale"></span> Not for Sale</div>
+        </div>
+
+        <!-- Plot Grid -->
+        <section class="plot-grid-container">
+            <h2 class="section-title">Master Plan</h2>
+            <div id="plot-grid" class="plot-grid">
+                <!-- Plots injected by JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Plot Details Modal -->
+    <div id="plot-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="modal-header">
+                <h2 id="modal-plot-number">Plot --</h2>
+                <span id="modal-plot-status" class="status-badge">Available</span>
+            </div>
+            <div class="modal-body">
+                <p><strong>Size:</strong> <span id="modal-plot-size">--</span></p>
+                <p><strong>Price:</strong> <span id="modal-plot-price">--</span></p>
+                <p class="desc" id="modal-plot-desc">--</p>
+                
+                <div class="modal-cta">
+                    <button class="btn btn-primary">Enquire Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS script -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
